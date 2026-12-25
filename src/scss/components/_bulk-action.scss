@@ -1,6 +1,5 @@
 @use "../utils/mixins" as *;
 
-// Bulk actions
 .bulk-actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -22,7 +21,9 @@
     align-items: center;
     justify-content: center;
     gap: var(--spacing-xs);
-    transition: all var(--transition-fast) ease;
+    transition:
+      all var(--transition-fast) ease,
+      box-shadow 0.2s ease;
     font-size: 0.9rem;
     box-shadow: var(--shadow-sm);
     min-width: 0;
@@ -32,13 +33,6 @@
 
     position: relative;
     z-index: 1;
-    transition:
-      all var(--transition-fast) ease,
-      box-shadow 0.2s ease;
-
-    // -------------------------------
-    // Responsive adjustments
-    // -------------------------------
     @media (max-width: 600px) {
       flex: 1 0 calc(50% - var(--spacing-sm));
     }
@@ -47,25 +41,25 @@
       width: 100%;
     }
 
-    // Псевдоэлемент для градиентного эффекта
     &::before {
-      content: '';
+      content: "";
       position: absolute;
       top: 0;
       left: 0;
       width: 100%;
       height: 100%;
       border-radius: var(--border-radius-md);
-      background: linear-gradient(135deg,
-          rgba(var(--color-primary-rgb), 0.1) 0%,
-          rgba(var(--color-light-rgb), 0.05) 100%);
+      background: linear-gradient(
+        135deg,
+        rgba(var(--color-primary-rgb), 0.1) 0%,
+        rgba(var(--color-light-rgb), 0.05) 100%
+      );
       opacity: 0;
       transition: opacity 0.3s ease;
       z-index: -1;
     }
 
-    /* --------- Hover состояния --------- */
-    &:not(:disabled, [disabled]):hover {
+    &:hover {
       transform: translateY(-1px);
       box-shadow: var(--shadow-md);
 
@@ -86,7 +80,6 @@
       }
     }
 
-    /* --------- Focus состояния --------- */
     &:focus {
       outline: none;
     }
@@ -102,7 +95,6 @@
         opacity: 0.8;
       }
 
-      // Специфичные стили для цветных кнопок
       &.bulk-actions__button--complete {
         box-shadow:
           0 0 0 2px white,
@@ -118,17 +110,6 @@
       }
     }
 
-    /* --------- Active состояния --------- */
-    &:active:not(:disabled, [disabled]) {
-      transform: scale(0.98);
-      transition: transform 0.1s ease;
-
-      &::before {
-        opacity: 0.5;
-      }
-    }
-
-    // Disabled состояния (оставляем как есть)
     &:disabled,
     &[disabled] {
       cursor: not-allowed;
@@ -144,6 +125,15 @@
         &::before {
           opacity: 0;
         }
+      }
+    }
+
+    &:active:not(:disabled, [disabled]) {
+      transform: scale(0.98);
+      transition: transform 0.1s ease;
+
+      &::before {
+        opacity: 0.5;
       }
     }
   }
