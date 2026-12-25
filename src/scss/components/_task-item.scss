@@ -26,7 +26,7 @@
   }
 
   &::before {
-    content: '';
+    content: "";
     position: absolute;
     top: 0;
     left: 0;
@@ -39,6 +39,25 @@
 
   &:hover::before {
     opacity: 1;
+  }
+
+  &__text {
+    flex: 1;
+    transition: all var(--transition-normal);
+    word-break: break-word;
+    padding: var(--spacing-xs) 0;
+    position: relative;
+
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--color-text-light);
+      transition: width var(--transition-slow);
+    }
   }
 
   &[data-completed="true"] {
@@ -54,6 +73,33 @@
     border-left-color: var(--color-accent);
     background-color: rgba(var(--color-accent-rgb), 0.05);
     animation: pulse-glow 2s infinite;
+  }
+
+  &__checkmark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--color-light-gray);
+    border-radius: var(--border-radius-sm);
+    transition: all var(--transition-normal)
+      cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    position: relative;
+    flex-shrink: 0;
+    background-color: white;
+
+    .check-icon {
+      opacity: 0;
+      transform: scale(0.5);
+      transition: all var(--transition-normal)
+        cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    }
+
+    &:hover {
+      border-color: var(--color-primary-light);
+      transform: scale(1.1);
+    }
   }
 
   &__checkbox-label {
@@ -72,37 +118,12 @@
     height: 0;
     width: 0;
 
-    &:focus-visible+.task-item__checkmark {
+    &:focus-visible + .task-item__checkmark {
       box-shadow: 0 0 0 3px rgba(var(--color-primary-rgb), 0.3);
     }
   }
 
-  &__checkmark {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 22px;
-    height: 22px;
-    border: 2px solid var(--color-light-gray);
-    border-radius: var(--border-radius-sm);
-    transition: all var(--transition-normal) cubic-bezier(0.68, -0.55, 0.27, 1.55);
-    position: relative;
-    flex-shrink: 0;
-    background-color: white;
-
-    .check-icon {
-      opacity: 0;
-      transform: scale(0.5);
-      transition: all var(--transition-normal) cubic-bezier(0.68, -0.55, 0.27, 1.55);
-    }
-
-    &:hover {
-      border-color: var(--color-primary-light);
-      transform: scale(1.1);
-    }
-  }
-
-  &__checkbox:checked+&__checkmark {
+  &__checkbox:checked + &__checkmark {
     background-color: var(--color-success);
     border-color: var(--color-success);
     transform: scale(1.1);
@@ -111,25 +132,6 @@
       opacity: 1;
       transform: scale(1);
       animation: check-bounce 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
-    }
-  }
-
-  &__text {
-    flex: 1;
-    transition: all var(--transition-normal);
-    word-break: break-word;
-    padding: var(--spacing-xs) 0;
-    position: relative;
-
-    &::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 0;
-      height: 1px;
-      background: var(--color-text-light);
-      transition: width var(--transition-slow);
     }
   }
 
@@ -147,7 +149,8 @@
     justify-content: center;
     border-radius: 50%;
     cursor: pointer;
-    transition: all var(--transition-normal) cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    transition: all var(--transition-normal)
+      cubic-bezier(0.68, -0.55, 0.27, 1.55);
     color: var(--color-text-light);
     position: relative;
     z-index: 2;
@@ -176,7 +179,11 @@
     border-color: var(--color-light-gray);
 
     &[data-completed="true"] {
-      background-color: color-mix(in srgb, var(--color-dark) 90%, var(--color-surface));
+      background-color: color-mix(
+        in srgb,
+        var(--color-dark) 90%,
+        var(--color-surface)
+      );
     }
   }
 }

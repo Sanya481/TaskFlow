@@ -1,27 +1,32 @@
 {
   "name": "to-do-list",
   "version": "1.0.0",
+  "private": true,
+  "type": "module",
   "description": "To-Do List App with sorting and filtering",
-  "main": "src/js/index.js",
   "scripts": {
-    "start": "npx live-server docs --port=3000 --browser=chrome --mount=/src:./src",
-    "dev": "sass src/scss/main.scss docs/style.css --watch --embed-source-map",
-    "build": "sass src/scss/main.scss docs/style.css --style=compressed --no-source-map && cp -R src/js docs/",
-    "serve": "concurrently \"npm run dev\" \"npm run start\"",
-    "predeploy": "npm run build",
-    "deploy": "gh-pages -d docs"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "biome lint",
+    "format": "biome format --write",
+    "check": "biome check --write .",
+    "deploy": "gh-pages -d dist",
+    "prepare": "husky"
   },
   "keywords": [
     "todo",
     "productivity",
-    "app"
+    "app",
+    "vite",
+    "vanilla-js"
   ],
   "author": "Alexander",
   "license": "ISC",
   "devDependencies": {
-    "concurrently": "^9.1.2",
-    "gh-pages": "^6.1.1",
-    "live-server": "^1.2.2",
-    "sass": "^1.87.0"
+    "@biomejs/biome": "^2.6.12",
+    "husky": "^9.1.7",
+    "sass": "^2.3.0",
+    "vite": "^8.4.6"
   }
 }

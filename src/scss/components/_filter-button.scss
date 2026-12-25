@@ -1,10 +1,9 @@
 @use "../utils/mixins" as *;
 
-// Filter buttons
 .filters {
   &__button {
     flex: 1;
-    // min-width: 6rem;
+
     min-width: fit-content;
     background-color: white;
     border: 1px solid var(--color-light-gray);
@@ -19,47 +18,21 @@
     font-size: 0.9rem;
     box-shadow: var(--shadow-sm);
 
-    // Убираем стандартный outline
     outline: none;
-    position: relative; // Для псевдоэлементов
+    position: relative;
 
     @media (max-width: 600px) {
       flex: 1 0 calc(50% - var(--spacing-sm));
     }
-
-    // 1 Вариант
-    // &:hover {
-    //   background-color: color-mix(in srgb, var(--color-light) 98%, black);
-    //   @include hover-effect;
-    // }
-
-    // &:focus-visible {
-    //   @include focus-ring;
-    // }
-
-    // &--active {
-    //   background: linear-gradient(to right, var(--color-primary), var(--color-secondary));
-    //   color: white;
-    //   border-color: transparent;
-    //   box-shadow: var(--shadow-md);
-
-    //   &:hover {
-    //     background: linear-gradient(to right,
-    //         color-mix(in srgb, var(--color-primary) 95%, black),
-    //         color-mix(in srgb, var(--color-secondary) 95%, black));
-    //   }
-    // }
-
 
     &:hover {
       background-color: color-mix(in srgb, var(--color-light) 98%, black);
       @include hover-effect;
     }
 
-    // Базовая стилизация фокуса
     &:focus-visible {
       &::after {
-        content: '';
+        content: "";
         position: absolute;
         inset: -3px;
         border: 2px solid var(--color-primary);
@@ -68,16 +41,14 @@
       }
     }
 
-    // Альтернативный вариант для фокуса - градиентная обводка
     &--alt-focus:focus-visible {
       box-shadow: 0 0 0 3px var(--color-primary-light);
       background-clip: padding-box;
     }
 
-    // Вариант с анимированным подчеркиванием
     &--underline-focus:focus-visible {
       &::before {
-        content: '';
+        content: "";
         position: absolute;
         bottom: -2px;
         left: 50%;
@@ -93,7 +64,6 @@
       }
     }
 
-    // Для активной кнопки - другой стиль фокуса
     &--active:focus-visible {
       &::after {
         border-color: white;
@@ -102,17 +72,22 @@
     }
 
     &--active {
-      background: linear-gradient(to right, var(--color-primary), var(--color-secondary));
+      background: linear-gradient(
+        to right,
+        var(--color-primary),
+        var(--color-secondary)
+      );
       color: white;
       border-color: transparent;
       box-shadow: var(--shadow-md);
 
       &:hover {
-        background: linear-gradient(to right,
-            color-mix(in srgb, var(--color-primary) 95%, black),
-            color-mix(in srgb, var(--color-secondary) 95%, black));
+        background: linear-gradient(
+          to right,
+          color-mix(in srgb, var(--color-primary) 95%, black),
+          color-mix(in srgb, var(--color-secondary) 95%, black)
+        );
       }
     }
   }
 }
-

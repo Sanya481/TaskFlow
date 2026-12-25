@@ -1,9 +1,9 @@
-let tasks = []
+let tasks = [];
 
 // Геттер, который возвращает массив существующих задач.
 export const getTasks = () => {
-  return tasks
-}
+  return tasks;
+};
 
 // Сеттер, обновляет массив
 export const setTasks = (newTasks) => {
@@ -12,5 +12,5 @@ export const setTasks = (newTasks) => {
 
 // Добавьте этот метод для отладки
 export const logTasks = () => {
-  console.log('Current tasks:', tasks)
-}
+  console.log('Current tasks:', tasks);
+};

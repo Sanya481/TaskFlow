@@ -1,7 +1,7 @@
-import {updateStats} from "./statistics.js"
-import {updateBulkActions} from "../index.js"
+import { updateBulkActions } from '../index.js';
+import { updateStats } from './statistics.js';
 
-const taskList = document.querySelector('[data-task-list]')
+const taskList = document.querySelector('[data-task-list]');
 
 /**
  *  Рендерит одну задачу в HTML-строку
@@ -28,8 +28,8 @@ const renderSingleTask = (task) => {
           </svg>
         </button>
       </li>
-    `
-}
+    `;
+};
 
 /**
  * Основная функция рендеринга списка задач
@@ -37,11 +37,11 @@ const renderSingleTask = (task) => {
  */
 const renderTasks = (tasksToRender) => {
   // Рендеринг списка задач
-  taskList.innerHTML = tasksToRender.map(renderSingleTask).join('')
+  taskList.innerHTML = tasksToRender.map(renderSingleTask).join('');
 
   // Обновление дополнительных элементов
-  updateBulkActions(tasksToRender)
-  updateStats(tasksToRender)
-}
+  updateBulkActions(tasksToRender);
+  updateStats(tasksToRender);
+};
 
-export {renderTasks}
+export { renderTasks };
