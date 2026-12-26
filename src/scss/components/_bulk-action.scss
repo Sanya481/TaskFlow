@@ -14,7 +14,7 @@
   &__button {
     @include button-reset;
     background-color: var(--color-surface);
-    color: var(--color-text); // ✅ явно задаём цвет текста
+    color: var(--color-text);
     border: 1px solid var(--color-light-gray);
     border-radius: var(--border-radius-md);
     padding: var(--spacing-sm);
