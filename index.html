@@ -16,29 +16,48 @@
       href="/favicon/favicon-96x96.png"
     />
     <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg" />
-    <link rel="shortcut icon" href="/favicon/favicon.ico" />
+    <link rel="icon" href="/favicon/favicon.ico" />
     <link rel="manifest" href="/favicon/site.webmanifest" />
-    <meta name="theme-color" content="#6366f1" />
+
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="theme-color"
+      content="#6366f1"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#0f172a"
+      media="(prefers-color-scheme: dark)"
+    />
 
     <meta
       name="description"
-      content="Modern To-Do List - удобное приложение для управления задачами"
+      content="TaskFlow - удобное приложение для управления задачами"
     />
-    <link
-      rel="preload"
-      href="/src/assets/fonts/inter-400.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
+
+    <meta property="og:title" content="TaskFlow — управление задачами" />
+    <meta
+      property="og:description"
+      content="Современный To-Do List на чистом JavaScript"
     />
-    <title>Modern To-Do List - Управление задачами</title>
+    <meta
+      property="og:image"
+      content="https://sanya481.github.io/TaskFlow/og-image.png"
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <title>TaskFlow - Управление задачами</title>
   </head>
 
   <body class="page__body" data-theme="light">
     <div class="app">
       <header class="app__header header">
         <div class="header__top">
-          <h1 class="header__title">✨ Modern Tasks</h1>
+          <h1 class="header__title">
+            <span aria-hidden="true">✨</span> TaskFlow
+          </h1>
           <div class="header__controls">
             <label class="theme-toggle" aria-label="Переключить тему">
               <input
@@ -94,7 +113,6 @@
             <button
               type="button"
               class="task-input__button button"
-              aria-label="Добавить задачу"
               data-task-action="add"
             >
               <span class="button__icon" aria-hidden="true">＋</span>
@@ -120,7 +138,6 @@
                 class="filters__button filters__button--active button"
                 data-filter="all"
                 aria-pressed="true"
-                aria-label="Показать все задачи"
                 data-filter-btn
               >
                 <span class="button__icon" aria-hidden="true">📋</span>
@@ -131,7 +148,6 @@
                 class="filters__button button"
                 data-filter="active"
                 aria-pressed="false"
-                aria-label="Показать активные задачи"
                 data-filter-btn
               >
                 <span class="button__icon" aria-hidden="true">🔄</span>
@@ -142,7 +158,6 @@
                 class="filters__button button"
                 data-filter="completed"
                 aria-pressed="false"
-                aria-label="Показать выполненные задачи"
                 data-filter-btn
               >
                 <span class="button__icon" aria-hidden="true">✅</span>
@@ -180,7 +195,6 @@
                     type="button"
                     class="sort__option"
                     data-sort="date-asc"
-                    aria-label="Сортировать по дате (новые сначала)"
                     data-sort-option
                   >
                     <svg
@@ -201,7 +215,6 @@
                     type="button"
                     class="sort__option"
                     data-sort="date-desc"
-                    aria-label="Сортировать по дате (старые сначала)"
                     data-sort-option
                   >
                     <svg
@@ -222,7 +235,6 @@
                     type="button"
                     class="sort__option"
                     data-sort="text-asc"
-                    aria-label="Сортировать по алфавиту (А-Я)"
                     data-sort-option
                   >
                     <svg
@@ -243,7 +255,6 @@
                     type="button"
                     class="sort__option"
                     data-sort="text-desc"
-                    aria-label="Сортировать по алфавиту (Я-А)"
                     data-sort-option
                   >
                     <svg
@@ -263,13 +274,12 @@
                 </div>
               </fieldset>
 
-              <!-- Отметить задачи как выполненные/не выполненные -->
+              <!-- Массовые действия -->
               <fieldset class="controls__bulk bulk-actions">
                 <legend class="visually-hidden">Массовые действия</legend>
                 <button
                   type="button"
                   class="bulk-actions__button bulk-actions__button--complete"
-                  aria-label="Отметить все задачи как выполненные"
                   data-mark-completed
                   disabled
                 >
@@ -279,7 +289,6 @@
                 <button
                   type="button"
                   class="bulk-actions__button bulk-actions__button--clear"
-                  aria-label="Снять отметки со всех задач"
                   data-unmark-completed
                   disabled
                 >
@@ -290,7 +299,7 @@
             </div>
 
             <!-- Список задач -->
-            <ul class="task-list" aria-live="polite" data-task-list>
+            <ul class="task-list" data-task-list>
               <!-- Список задач будет здесь -->
             </ul>
           </div>
@@ -303,8 +312,7 @@
           <span class="stats__count" data-completed-count>0</span> выполнено
         </div>
         <div class="footer__credits">
-          Сделано с ❤️ <strong>котейкой Мусей</strong> и
-          <strong>AI Assistant</strong>
+          Сделано с ❤️ <strong>котейкой Мусей</strong>
         </div>
       </footer>
     </div>
@@ -319,6 +327,7 @@
               type="checkbox"
               class="task-item__checkbox"
               data-task-checkbox
+              aria-label="Отметить задачу как выполненную"
             />
             <span class="task-item__checkmark">
               <svg
