@@ -1,4 +1,6 @@
 :root {
+  color-scheme: light;
+
   --color-primary: #6366f1;
   --color-primary-light: #818cf8;
   --color-primary-dark: #4f46e5;
@@ -48,6 +50,8 @@
 }
 
 [data-theme="dark"] {
+  color-scheme: dark;
+
   --color-surface: #1a1e28;
   --color-surface-secondary: #252b3a;
   --color-light: #2d3445;

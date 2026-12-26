@@ -22,13 +22,17 @@
 
 ## 📸 Скриншоты
 
-### Светлая тема
+### Основная работа (светлая тема)
 
-![TaskFlow — светлая тема](./public/assets/images/screenshot-light.png)
+![Список задач](./public/assets/images/screenshot-main-light.webp)
 
-### Тёмная тема
+### Фильтрация — выполненные (тёмная тема)
 
-![TaskFlow — тёмная тема](./public/assets/images/screenshot-dark.png)
+![Выполненные задачи](./public/assets/images/screenshot-completed-light.webp)
+
+### Пустое состояние
+
+![Пусто](./public/assets/images/screenshot-empty-dark.webp)
 
 ---
 
@@ -44,7 +48,7 @@
 - 🗑️ **Массовые действия** — отметить все / снять все
 - 🌓 **Тёмная и светлая темы** с сохранением выбора
 - 📊 **Статистика** — всего задач и выполнено
-- ♿ **Доступность** — ARIA-атрибуты, семантические `<fieldset>`, `<legend>`, скрытые подписи
+- ♿ **Доступность** — ARIA-атрибуты, aria-pressed, aria-live, скрытые подписи
 - 💾 **LocalStorage** — состояние сохраняется между перезагрузками
 
 ---
