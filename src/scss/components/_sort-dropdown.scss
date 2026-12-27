@@ -34,6 +34,11 @@
       @include focus-ring;
       background-color: color-mix(in srgb, var(--color-light) 95%, black);
     }
+
+    @media (max-width: 480px) {
+      width: 100%;
+      justify-content: end;
+    }
   }
 
   &__options {

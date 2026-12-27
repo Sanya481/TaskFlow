@@ -1,0 +1,17 @@
+.tasks {
+  @media (max-width: 1024px) {
+    flex: 1;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-light-gray-2);
+  }
+}
+
+.tasks__list {
+  list-style: none;
+  margin-bottom: var(--spacing-xl);
+  display: grid;
+  gap: var(--spacing-sm);
+}

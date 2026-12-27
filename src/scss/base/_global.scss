@@ -18,12 +18,11 @@ body {
     background-color 0.3s ease,
     color 0.3s ease;
 
-  @media (max-width: 600px) {
-    padding: var(--spacing-sm);
-  }
-
-  @media (max-width: 480px) {
-    padding: var(--no-spacing);
+  @media (max-width: 1024px) {
+    padding: 0;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
   }
 }
 
