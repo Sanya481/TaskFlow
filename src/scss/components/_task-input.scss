@@ -11,6 +11,11 @@
     display: flex;
     gap: var(--spacing-sm);
     position: relative;
+
+    @media (max-width: 375px) {
+      flex-direction: column;
+      align-items: stretch;
+    }
   }
 
   &__field {
@@ -55,8 +60,12 @@
     overflow: hidden;
     white-space: nowrap;
     flex-shrink: 0;
-
     z-index: 1;
+
+    @media (max-width: 375px) {
+      width: 100%;
+      padding: var(--spacing-sm);
+    }
 
     &::before {
       content: "";

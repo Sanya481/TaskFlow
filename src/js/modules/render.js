@@ -13,7 +13,7 @@ const renderSingleTask = (task) => {
       <li class="task-item" data-id="${task.id}" data-completed="${task.completed}" data-important="${task.important}">
         <div class="task-item__content">
           <label class="task-item__checkbox-label">
-            <input type="checkbox" class="task-item__checkbox" ${task.completed ? 'checked' : ''} data-task-checkbox>
+            <input type="checkbox" class="task-item__checkbox" ${task.completed ? 'checked' : ''} data-task-checkbox aria-label="Отметить задачу как выполненную">
               <span class="task-item__checkmark">
                 <svg class="check-icon" viewBox="0 0 24 24" width="16" height="16">
                   <path fill="none" stroke="white" stroke-width="3" d="M5 12l5 5L20 7" />
@@ -22,8 +22,8 @@ const renderSingleTask = (task) => {
               <span class="task-item__text">${task.text}</span>
           </label>
         </div>
-        <button class="task-item__delete" aria-label="Удалить задачу">
-          <svg class="delete-icon" viewBox="0 0 24 24" width="18" height="18">
+        <button type="button" class="task-item__delete" aria-label="Удалить задачу">
+          <svg class="delete-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
             <path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z" />
           </svg>
         </button>

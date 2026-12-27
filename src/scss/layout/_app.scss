@@ -30,22 +30,27 @@
     transition: opacity var(--transition-normal) ease;
   }
 
+  @media (max-width: 1024px) {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    border-radius: 0;
+    max-width: 100%;
+    margin-top: 0;
+  }
+
   @media (max-width: 600px) {
-    padding: var(--spacing-lg);
-    margin-top: var(--spacing-lg);
-    border-radius: var(--border-radius-md);
+    padding: var(--spacing-sm);
   }
 
-  @media (max-width: 480px) {
-    margin-top: var(--no-spacing);
-  }
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-xl);
 
-  &:hover {
-    transform: translateY(-5px);
-    box-shadow: var(--shadow-xl);
-
-    &::before {
-      opacity: 1;
+      &::before {
+        opacity: 1;
+      }
     }
   }
 
